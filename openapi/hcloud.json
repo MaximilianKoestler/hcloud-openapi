@@ -11415,7 +11415,7 @@
     "/datacenters": {
       "get": {
         "deprecated": true,
-        "description": "**Deprecated:** This endpoint is deprecated as of 01 June 2026 and will be removed after 01 October 2026.\n\nReturns all Data Centers.\n",
+        "description": "**Deprecated:** This endpoint was deprecated on 01 June 2026 and removed on 01 October 2026. It now returns `410 Gone`.\n\nReturns all Data Centers.\n",
         "operationId": "list_data_centers",
         "parameters": [
           {
@@ -11538,7 +11538,7 @@
     "/datacenters/{id}": {
       "get": {
         "deprecated": true,
-        "description": "**Deprecated:** This endpoint is deprecated as of 01 June 2026 and will be removed after 01 October 2026.\n\nReturns a single Data Center.\n",
+        "description": "**Deprecated:** This endpoint was deprecated on 01 June 2026 and removed on 01 October 2026. It now returns `410 Gone`.\n\nReturns a single Data Center.\n",
         "operationId": "get_data_center",
         "parameters": [
           {
