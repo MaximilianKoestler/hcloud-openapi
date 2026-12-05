@@ -10015,7 +10015,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10025,7 +10025,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10085,7 +10085,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10095,7 +10095,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10275,7 +10275,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10285,7 +10285,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10450,7 +10450,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10460,7 +10460,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10538,7 +10538,7 @@
           "204": {
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10548,7 +10548,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10642,7 +10642,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10652,7 +10652,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10756,7 +10756,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10766,7 +10766,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10947,7 +10947,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10957,7 +10957,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11049,7 +11049,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11059,7 +11059,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11136,7 +11136,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11146,7 +11146,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11293,7 +11293,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11303,7 +11303,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11368,7 +11368,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11378,7 +11378,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11486,7 +11486,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11496,7 +11496,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11567,7 +11567,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11577,7 +11577,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11701,7 +11701,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11711,7 +11711,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11799,7 +11799,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11809,7 +11809,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11872,7 +11872,7 @@
           "204": {
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11882,7 +11882,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11945,7 +11945,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11955,7 +11955,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12028,7 +12028,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12038,7 +12038,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12219,7 +12219,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12229,7 +12229,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12321,7 +12321,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12331,7 +12331,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12438,7 +12438,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12448,7 +12448,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12572,7 +12572,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12582,7 +12582,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12729,7 +12729,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12739,7 +12739,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12886,7 +12886,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12896,7 +12896,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12961,7 +12961,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -12971,7 +12971,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13087,7 +13087,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13097,7 +13097,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13211,7 +13211,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13221,7 +13221,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13284,7 +13284,7 @@
           "204": {
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13294,7 +13294,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13357,7 +13357,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13367,7 +13367,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13478,7 +13478,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13488,7 +13488,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13672,7 +13672,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13682,7 +13682,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13778,7 +13778,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13788,7 +13788,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13879,7 +13879,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13889,7 +13889,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13994,7 +13994,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14004,7 +14004,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14108,7 +14108,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14118,7 +14118,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14216,7 +14216,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14226,7 +14226,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14373,7 +14373,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14383,7 +14383,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14448,7 +14448,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14458,7 +14458,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14652,7 +14652,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14662,7 +14662,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14725,7 +14725,7 @@
           "204": {
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14735,7 +14735,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14798,7 +14798,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14808,7 +14808,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14914,7 +14914,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14924,7 +14924,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15104,7 +15104,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15114,7 +15114,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15206,7 +15206,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15216,7 +15216,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15303,7 +15303,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15313,7 +15313,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15460,7 +15460,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15470,7 +15470,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15535,7 +15535,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15545,7 +15545,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15656,7 +15656,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15666,7 +15666,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15736,7 +15736,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15746,7 +15746,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15838,7 +15838,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15848,7 +15848,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15918,7 +15918,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -15928,7 +15928,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16052,7 +16052,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16062,7 +16062,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16285,7 +16285,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16295,7 +16295,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16365,7 +16365,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16375,7 +16375,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16438,7 +16438,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16448,7 +16448,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16675,7 +16675,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16685,7 +16685,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16865,7 +16865,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16875,7 +16875,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16967,7 +16967,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16977,7 +16977,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17064,7 +17064,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17074,7 +17074,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17178,7 +17178,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17188,7 +17188,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17292,7 +17292,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17302,7 +17302,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17406,7 +17406,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17416,7 +17416,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17521,7 +17521,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17531,7 +17531,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17635,7 +17635,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17645,7 +17645,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17749,7 +17749,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17759,7 +17759,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17863,7 +17863,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17873,7 +17873,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17981,7 +17981,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17991,7 +17991,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18089,7 +18089,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18099,7 +18099,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18197,7 +18197,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18207,7 +18207,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18311,7 +18311,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18321,7 +18321,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18425,7 +18425,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18435,7 +18435,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18550,7 +18550,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18560,7 +18560,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18707,7 +18707,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18717,7 +18717,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18782,7 +18782,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18792,7 +18792,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18899,7 +18899,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18909,7 +18909,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18979,7 +18979,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18989,7 +18989,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19113,7 +19113,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19123,7 +19123,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19180,7 +19180,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19190,7 +19190,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19253,7 +19253,7 @@
           "204": {
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19263,7 +19263,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19326,7 +19326,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19336,7 +19336,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19448,7 +19448,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19458,7 +19458,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19638,7 +19638,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19648,7 +19648,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19740,7 +19740,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19750,7 +19750,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19837,7 +19837,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19847,7 +19847,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19951,7 +19951,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19961,7 +19961,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20065,7 +20065,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20075,7 +20075,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20179,7 +20179,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20189,7 +20189,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20293,7 +20293,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20303,7 +20303,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20407,7 +20407,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20417,7 +20417,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20564,7 +20564,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20574,7 +20574,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20639,7 +20639,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20649,7 +20649,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20816,7 +20816,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20826,7 +20826,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20907,7 +20907,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20917,7 +20917,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20980,7 +20980,7 @@
           "204": {
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20990,7 +20990,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21072,7 +21072,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21082,7 +21082,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21174,7 +21174,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21184,7 +21184,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21238,7 +21238,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21248,7 +21248,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21369,7 +21369,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21379,7 +21379,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21494,7 +21494,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21504,7 +21504,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21567,7 +21567,7 @@
           "204": {
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21577,7 +21577,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21640,7 +21640,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21650,7 +21650,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21723,7 +21723,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21733,7 +21733,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21877,7 +21877,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21887,7 +21887,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21955,7 +21955,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21965,7 +21965,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22056,7 +22056,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22066,7 +22066,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22171,7 +22171,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22181,7 +22181,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22285,7 +22285,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22295,7 +22295,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22393,7 +22393,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22403,7 +22403,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22550,7 +22550,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22560,7 +22560,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22625,7 +22625,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22635,7 +22635,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22722,7 +22722,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22732,7 +22732,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22802,7 +22802,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22812,7 +22812,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22968,7 +22968,7 @@
               }
             }
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22978,7 +22978,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23233,7 +23233,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23243,7 +23243,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23313,7 +23313,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23323,7 +23323,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23386,7 +23386,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23396,7 +23396,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23469,7 +23469,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23479,7 +23479,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23660,7 +23660,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23670,7 +23670,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23762,7 +23762,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23772,7 +23772,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23859,7 +23859,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23869,7 +23869,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23973,7 +23973,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -23983,7 +23983,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24091,7 +24091,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24101,7 +24101,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24209,7 +24209,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24219,7 +24219,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24324,7 +24324,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24334,7 +24334,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24438,7 +24438,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24448,7 +24448,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24552,7 +24552,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24562,7 +24562,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24693,7 +24693,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24703,7 +24703,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24811,7 +24811,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24821,7 +24821,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24915,7 +24915,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24925,7 +24925,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25019,7 +25019,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25029,7 +25029,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25123,7 +25123,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25133,7 +25133,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25227,7 +25227,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25237,7 +25237,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25342,7 +25342,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25352,7 +25352,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25446,7 +25446,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25456,7 +25456,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25550,7 +25550,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25560,7 +25560,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25654,7 +25654,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25664,7 +25664,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25770,7 +25770,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25780,7 +25780,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25874,7 +25874,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25884,7 +25884,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25980,7 +25980,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25990,7 +25990,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26084,7 +26084,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26094,7 +26094,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26189,7 +26189,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26199,7 +26199,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26293,7 +26293,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26303,7 +26303,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26417,7 +26417,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26427,7 +26427,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26574,7 +26574,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26584,7 +26584,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26649,7 +26649,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26659,7 +26659,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26784,7 +26784,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26794,7 +26794,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26851,7 +26851,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26861,7 +26861,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26924,7 +26924,7 @@
           "204": {
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26934,7 +26934,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26997,7 +26997,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27007,7 +27007,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27096,7 +27096,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27106,7 +27106,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27248,7 +27248,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27258,7 +27258,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27411,7 +27411,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27421,7 +27421,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27484,7 +27484,7 @@
           "204": {
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27494,7 +27494,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27557,7 +27557,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27567,7 +27567,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27676,7 +27676,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27686,7 +27686,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27870,7 +27870,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27880,7 +27880,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27972,7 +27972,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27982,7 +27982,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28073,7 +28073,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28083,7 +28083,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28191,7 +28191,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28201,7 +28201,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28295,7 +28295,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28305,7 +28305,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28409,7 +28409,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28419,7 +28419,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28566,7 +28566,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28576,7 +28576,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28641,7 +28641,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28651,7 +28651,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28738,7 +28738,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28748,7 +28748,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28818,7 +28818,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28828,7 +28828,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28958,7 +28958,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28968,7 +28968,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29114,7 +29114,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29124,7 +29124,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29271,7 +29271,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29281,7 +29281,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29346,7 +29346,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29356,7 +29356,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29443,7 +29443,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29453,7 +29453,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29516,7 +29516,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29526,7 +29526,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29599,7 +29599,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29609,7 +29609,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29753,7 +29753,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29763,7 +29763,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29848,7 +29848,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29858,7 +29858,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29963,7 +29963,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29973,7 +29973,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30068,7 +30068,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30078,7 +30078,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30183,7 +30183,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30193,7 +30193,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30298,7 +30298,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30308,7 +30308,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30417,7 +30417,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30427,7 +30427,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30532,7 +30532,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30542,7 +30542,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30627,7 +30627,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30637,7 +30637,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30712,7 +30712,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30722,7 +30722,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30884,7 +30884,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30894,7 +30894,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31000,7 +31000,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31010,7 +31010,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31123,7 +31123,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31133,7 +31133,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31210,7 +31210,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31220,7 +31220,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31307,7 +31307,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31317,7 +31317,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31464,7 +31464,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31474,7 +31474,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31580,7 +31580,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31590,7 +31590,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31703,7 +31703,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31713,7 +31713,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31790,7 +31790,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31800,7 +31800,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31887,7 +31887,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -31897,7 +31897,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32017,7 +32017,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32027,7 +32027,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32150,7 +32150,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32160,7 +32160,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32283,7 +32283,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32293,7 +32293,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32432,7 +32432,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32442,7 +32442,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32605,7 +32605,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32615,7 +32615,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32792,7 +32792,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32802,7 +32802,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32867,7 +32867,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32877,7 +32877,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32959,7 +32959,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32969,7 +32969,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33028,7 +33028,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33038,7 +33038,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33143,7 +33143,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33153,7 +33153,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33293,7 +33293,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33303,7 +33303,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33383,7 +33383,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33393,7 +33393,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33490,7 +33490,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33500,7 +33500,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33597,7 +33597,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33607,7 +33607,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33704,7 +33704,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33714,7 +33714,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33816,7 +33816,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33826,7 +33826,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33975,7 +33975,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33985,7 +33985,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34094,7 +34094,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34104,7 +34104,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34229,7 +34229,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34239,7 +34239,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34336,7 +34336,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34346,7 +34346,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34480,7 +34480,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34490,7 +34490,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34625,7 +34625,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34635,7 +34635,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34770,7 +34770,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34780,7 +34780,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34915,7 +34915,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -34925,7 +34925,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -35060,7 +35060,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -35070,7 +35070,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -35205,7 +35205,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -35215,7 +35215,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -35350,7 +35350,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -35360,7 +35360,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -35409,7 +35409,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -35419,7 +35419,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -35639,7 +35639,7 @@
             },
             "description": "Request succeeded."
           },
-          "4xx": {
+          "4XX": {
             "content": {
               "application/json": {
                 "schema": {
@@ -35649,7 +35649,7 @@
             },
             "description": "Request failed with a user error."
           },
-          "5xx": {
+          "5XX": {
             "content": {
               "application/json": {
                 "schema": {
