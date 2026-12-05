@@ -15643,6 +15643,26 @@
               "minimum": 1,
               "type": "integer"
             }
+          },
+          {
+            "description": "Sort resources by field and direction. May be used multiple times.\n\nFor more information, see \"Sorting\".\n",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "items": {
+                "enum": [
+                  "id",
+                  "id:asc",
+                  "id:desc",
+                  "name",
+                  "name:asc",
+                  "name:desc"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
           }
         ],
         "responses": {
@@ -22708,6 +22728,26 @@
               "maximum": 50,
               "minimum": 1,
               "type": "integer"
+            }
+          },
+          {
+            "description": "Sort resources by field and direction. May be used multiple times.\n\nFor more information, see \"Sorting\".\n",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "items": {
+                "enum": [
+                  "id",
+                  "id:asc",
+                  "id:desc",
+                  "name",
+                  "name:asc",
+                  "name:desc"
+                ],
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
