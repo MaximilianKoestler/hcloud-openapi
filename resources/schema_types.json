@@ -122,6 +122,49 @@
     ]
   },
   {
+    "name": "inference_model_unit_prices",
+    "path": [
+      "get_inference_model_response",
+      "inference_model",
+      "allOf[1]",
+      "prices"
+    ]
+  },
+  {
+    "name": "inference_model_unit_prices_inner",
+    "path": [
+      "get_inference_model_response",
+      "inference_model",
+      "allOf[1]",
+      "prices",
+      "batched"
+    ]
+  },
+  {
+    "name": "inference_token",
+    "path": [
+      "create_inference_token_response",
+      "inference_token"
+    ]
+  },
+  {
+    "name": "inference_token_type",
+    "path": [
+      "create_inference_token_response",
+      "inference_token",
+      "inference_token_type"
+    ]
+  },
+  {
+    "name": "inference_token_type_prices",
+    "path": [
+      "create_inference_token_response",
+      "inference_token",
+      "inference_token_type",
+      "prices"
+    ]
+  },
+  {
     "name": "ip_type",
     "path": [
       "create_primary_ip_request",

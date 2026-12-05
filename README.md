@@ -41,6 +41,9 @@ This API description is currently being used by the following projects:
 - firewalls
 - floating_ips
 - images
+- inference_models
+- inference_token_types
+- inference_tokens
 - isos
 - load_balancer_types
 - load_balancers
@@ -238,6 +241,16 @@ This API description is currently being used by the following projects:
 /storage_boxes/{id}/subaccounts/{subaccount_id}/actions/change_home_directory (POST)
 /storage_boxes/{id}/subaccounts/{subaccount_id}/actions/reset_subaccount_password (POST)
 /storage_boxes/{id}/subaccounts/{subaccount_id}/actions/update_access_settings (POST)
+
+# Inference Models
+
+/inference_models
+/inference_models/{id}
+/inference_token_types
+/inference_token_types/{id}
+/inference_tokens
+/inference_tokens/{id}
+/inference_tokens/{id}/models
 ```
 
 ## Quick Start

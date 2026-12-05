@@ -173,5 +173,12 @@
   "/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/set_records",
   "/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/update_records",
   "/zones/{id_or_name}/zonefile",
-  "/networks/{id}/members"
+  "/networks/{id}/members",
+  "/inference_models",
+  "/inference_models/{id}",
+  "/inference_token_types",
+  "/inference_token_types/{id}",
+  "/inference_tokens",
+  "/inference_tokens/{id}",
+  "/inference_tokens/{id}/models"
 ]

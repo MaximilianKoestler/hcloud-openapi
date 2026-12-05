@@ -44,6 +44,18 @@
       "name": "images"
     },
     {
+      "description": "Inference Models are the models available through the Hetzner inference API. Use the `name` of an Inference Model as the model in an inference request.\n",
+      "name": "inference_models"
+    },
+    {
+      "description": "Inference Token Types are the kinds of Inference Token you can create. Use the `id` or `name` of an Inference Token Type as the `inference_token_type` when creating an Inference Token.\n\nTypes of kind `usage_based` have no fee of their own: their usage is billed per Inference Model. Types of kind `subscription` have a fee of their own, listed in `prices`. How each kind is billed is described in the [Hetzner Docs](https://docs.hetzner.com/ai/inference-api/overview).\n\nA type can be temporarily unavailable, for example while capacity is short: it is still listed with `available` set to `false`, but no new Inference Tokens can be created from it.\n\nAll prices are displayed in the currency of the project owner's account.\n",
+      "name": "inference_token_types"
+    },
+    {
+      "description": "Inference Tokens authenticate requests to the Hetzner Inference API. To get started with the Inference API, see the [Hetzner Docs](https://docs.hetzner.com/ai/inference-api/overview).\n\nThe key is not part of the Inference Token object. It is only returned once, when the Inference Token is created, and cannot be retrieved again.\n",
+      "name": "inference_tokens"
+    },
+    {
       "description": "ISOs are read-only Images of DVDs. While we recommend using our Image functionality to install your Servers we also provide some stock ISOs so you can install more exotic operating systems by yourself.\n\nOn request our support uploads a private ISO just for you. These are marked with type `private` and only visible in your Project.\n\nTo attach an ISO to your Server use `POST /servers/{id}/actions/attach_iso`.\n",
       "name": "isos"
     },
@@ -1615,6 +1627,72 @@
             "$ref": "#/components/schemas/image"
           }
         },
+        "type": "object"
+      },
+      "create_inference_token_request": {
+        "additionalProperties": false,
+        "description": "Request for POST https://api.hetzner.com/v1/inference_tokens",
+        "properties": {
+          "cost_cap": {
+            "additionalProperties": false,
+            "description": "Monthly cost cap of the Inference Token. For an Inference Token Type of kind `usage_based`, a cap of `10.00` is applied if omitted.\n",
+            "properties": {
+              "net": {
+                "description": "Amount without VAT.",
+                "example": "100.00",
+                "format": "decimal",
+                "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "net"
+            ],
+            "title": "InferenceTokenCostCapRequest",
+            "type": "object"
+          },
+          "inference_token_type": {
+            "description": "ID or name of the Inference Token Type of the Inference Token. Cannot be changed after creation.\n",
+            "example": "usgb",
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/labels"
+          },
+          "name": {
+            "description": "Name of the Inference Token.\n\n- Must be unique per Project.\n- Must be 1-192 characters long.\n- Must only contain lower case characters, numbers, and the characters `-`, `_` and `.`.\n- Must not consist of numbers only.\n- Must not start with `hetzner.cloud`, `hetzner.de` or `hetzner.com`.\n",
+            "example": "prod-chatbot",
+            "maxLength": 192,
+            "minLength": 1,
+            "pattern": "^[a-z0-9._-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "inference_token_type",
+          "name"
+        ],
+        "title": "InferenceTokenCreateRequest",
+        "type": "object"
+      },
+      "create_inference_token_response": {
+        "additionalProperties": false,
+        "description": "Response to POST https://api.hetzner.com/v1/inference_tokens",
+        "properties": {
+          "inference_token": {
+            "$ref": "#/components/schemas/inference_token"
+          },
+          "key": {
+            "description": "Key of the Inference Token.\n\nOnly returned in this response. Store it securely, it cannot be retrieved again.\n",
+            "example": "hit_a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4",
+            "type": "string"
+          }
+        },
+        "required": [
+          "inference_token",
+          "key"
+        ],
+        "title": "InferenceTokenCreateResponse",
         "type": "object"
       },
       "create_load_balancer_request": {
@@ -3270,7 +3348,7 @@
         "type": "object"
       },
       "error_response": {
-        "description": "Response to GET https://api.hetzner.cloud/v1/actions | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/actions/{action_id} | Response to GET https://api.hetzner.cloud/v1/certificates | Response to POST https://api.hetzner.cloud/v1/certificates | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/actions | Response to GET https://api.hetzner.cloud/v1/certificates/{id} | Response to PUT https://api.hetzner.cloud/v1/certificates/{id} | Response to DELETE https://api.hetzner.cloud/v1/certificates/{id} | Response to POST https://api.hetzner.cloud/v1/certificates/{id}/actions/retry | Response to GET https://api.hetzner.cloud/v1/datacenters | Response to GET https://api.hetzner.cloud/v1/datacenters/{id} | Response to GET https://api.hetzner.cloud/v1/firewalls | Response to POST https://api.hetzner.cloud/v1/firewalls | Response to GET https://api.hetzner.cloud/v1/firewalls/{id} | Response to PUT https://api.hetzner.cloud/v1/firewalls/{id} | Response to DELETE https://api.hetzner.cloud/v1/firewalls/{id} | Response to POST https://api.hetzner.cloud/v1/firewalls/{id}/actions/apply_to_resources | Response to POST https://api.hetzner.cloud/v1/firewalls/{id}/actions/remove_from_resources | Response to POST https://api.hetzner.cloud/v1/firewalls/{id}/actions/set_rules | Response to GET https://api.hetzner.cloud/v1/floating_ips | Response to POST https://api.hetzner.cloud/v1/floating_ips | Response to GET https://api.hetzner.cloud/v1/floating_ips/{id} | Response to PUT https://api.hetzner.cloud/v1/floating_ips/{id} | Response to DELETE https://api.hetzner.cloud/v1/floating_ips/{id} | Response to POST https://api.hetzner.cloud/v1/floating_ips/{id}/actions/assign | Response to POST https://api.hetzner.cloud/v1/floating_ips/{id}/actions/change_dns_ptr | Response to POST https://api.hetzner.cloud/v1/floating_ips/{id}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/floating_ips/{id}/actions/unassign | Response to GET https://api.hetzner.cloud/v1/images | Response to GET https://api.hetzner.cloud/v1/images/{id} | Response to PUT https://api.hetzner.cloud/v1/images/{id} | Response to DELETE https://api.hetzner.cloud/v1/images/{id} | Response to POST https://api.hetzner.cloud/v1/images/{id}/actions/change_protection | Response to GET https://api.hetzner.cloud/v1/isos | Response to GET https://api.hetzner.cloud/v1/isos/{id} | Response to GET https://api.hetzner.cloud/v1/load_balancer_types | Response to GET https://api.hetzner.cloud/v1/load_balancer_types/{id} | Response to GET https://api.hetzner.cloud/v1/load_balancers | Response to POST https://api.hetzner.cloud/v1/load_balancers | Response to GET https://api.hetzner.cloud/v1/load_balancers/{id} | Response to PUT https://api.hetzner.cloud/v1/load_balancers/{id} | Response to DELETE https://api.hetzner.cloud/v1/load_balancers/{id} | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/add_service | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/add_target | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/attach_to_network | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/change_algorithm | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/change_dns_ptr | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/change_type | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/delete_service | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/detach_from_network | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/disable_public_interface | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/enable_public_interface | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/remove_target | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/update_service | Response to GET https://api.hetzner.cloud/v1/load_balancers/{id}/metrics | Response to GET https://api.hetzner.cloud/v1/locations | Response to GET https://api.hetzner.cloud/v1/locations/{id} | Response to GET https://api.hetzner.cloud/v1/networks | Response to POST https://api.hetzner.cloud/v1/networks | Response to GET https://api.hetzner.cloud/v1/networks/{id} | Response to PUT https://api.hetzner.cloud/v1/networks/{id} | Response to DELETE https://api.hetzner.cloud/v1/networks/{id} | Response to POST https://api.hetzner.cloud/v1/networks/{id}/actions/add_route | Response to POST https://api.hetzner.cloud/v1/networks/{id}/actions/add_subnet | Response to POST https://api.hetzner.cloud/v1/networks/{id}/actions/change_ip_range | Response to POST https://api.hetzner.cloud/v1/networks/{id}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/networks/{id}/actions/delete_route | Response to POST https://api.hetzner.cloud/v1/networks/{id}/actions/delete_subnet | Response to GET https://api.hetzner.cloud/v1/networks/{id}/members | Response to GET https://api.hetzner.cloud/v1/placement_groups | Response to POST https://api.hetzner.cloud/v1/placement_groups | Response to GET https://api.hetzner.cloud/v1/placement_groups/{id} | Response to PUT https://api.hetzner.cloud/v1/placement_groups/{id} | Response to DELETE https://api.hetzner.cloud/v1/placement_groups/{id} | Response to GET https://api.hetzner.cloud/v1/pricing | Response to GET https://api.hetzner.cloud/v1/primary_ips | Response to POST https://api.hetzner.cloud/v1/primary_ips | Response to GET https://api.hetzner.cloud/v1/primary_ips/{id} | Response to PUT https://api.hetzner.cloud/v1/primary_ips/{id} | Response to DELETE https://api.hetzner.cloud/v1/primary_ips/{id} | Response to POST https://api.hetzner.cloud/v1/primary_ips/{id}/actions/assign | Response to POST https://api.hetzner.cloud/v1/primary_ips/{id}/actions/change_dns_ptr | Response to POST https://api.hetzner.cloud/v1/primary_ips/{id}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/primary_ips/{id}/actions/unassign | Response to GET https://api.hetzner.cloud/v1/server_types | Response to GET https://api.hetzner.cloud/v1/server_types/{id} | Response to GET https://api.hetzner.cloud/v1/servers | Response to POST https://api.hetzner.cloud/v1/servers | Response to GET https://api.hetzner.cloud/v1/servers/{id} | Response to PUT https://api.hetzner.cloud/v1/servers/{id} | Response to DELETE https://api.hetzner.cloud/v1/servers/{id} | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/add_to_placement_group | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/attach_iso | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/attach_to_network | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/change_alias_ips | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/change_dns_ptr | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/change_type | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/create_image | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/detach_from_network | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/detach_iso | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/disable_backup | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/disable_rescue | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/enable_backup | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/enable_rescue | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/poweroff | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/poweron | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/reboot | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/rebuild | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/remove_from_placement_group | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/request_console | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/reset | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/reset_password | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/shutdown | Response to GET https://api.hetzner.cloud/v1/servers/{id}/metrics | Response to GET https://api.hetzner.cloud/v1/ssh_keys | Response to POST https://api.hetzner.cloud/v1/ssh_keys | Response to GET https://api.hetzner.cloud/v1/ssh_keys/{id} | Response to PUT https://api.hetzner.cloud/v1/ssh_keys/{id} | Response to DELETE https://api.hetzner.cloud/v1/ssh_keys/{id} | Response to GET https://api.hetzner.cloud/v1/volumes | Response to POST https://api.hetzner.cloud/v1/volumes | Response to GET https://api.hetzner.cloud/v1/volumes/{id} | Response to PUT https://api.hetzner.cloud/v1/volumes/{id} | Response to DELETE https://api.hetzner.cloud/v1/volumes/{id} | Response to POST https://api.hetzner.cloud/v1/volumes/{id}/actions/attach | Response to POST https://api.hetzner.cloud/v1/volumes/{id}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/volumes/{id}/actions/detach | Response to POST https://api.hetzner.cloud/v1/volumes/{id}/actions/resize | Response to GET https://api.hetzner.cloud/v1/zones | Response to POST https://api.hetzner.cloud/v1/zones | Response to GET https://api.hetzner.cloud/v1/zones/{id_or_name} | Response to PUT https://api.hetzner.cloud/v1/zones/{id_or_name} | Response to DELETE https://api.hetzner.cloud/v1/zones/{id_or_name} | Response to GET https://api.hetzner.cloud/v1/zones/{id_or_name}/zonefile | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/actions/change_primary_nameservers | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/actions/change_ttl | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/actions/import_zonefile | Response to GET https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets | Response to GET https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type} | Response to PUT https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type} | Response to DELETE https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type} | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/change_ttl | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/set_records | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/add_records | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/remove_records | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/update_records | Response to GET https://api.hetzner.com/v1/storage_boxes | Response to POST https://api.hetzner.com/v1/storage_boxes | Response to GET https://api.hetzner.com/v1/storage_boxes/{id} | Response to PUT https://api.hetzner.com/v1/storage_boxes/{id} | Response to DELETE https://api.hetzner.com/v1/storage_boxes/{id} | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/folders | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/actions/change_protection | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/actions/change_type | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts/{subaccount_id}/actions/reset_subaccount_password | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts/{subaccount_id}/actions/update_access_settings | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/actions/rollback_snapshot | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/actions/disable_snapshot_plan | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/actions/enable_snapshot_plan | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts/{subaccount_id} | Response to PUT https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts/{subaccount_id} | Response to DELETE https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts/{subaccount_id} | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts/{subaccount_id}/actions/change_home_directory | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/snapshots | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/snapshots | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/snapshots/{snapshot_id} | Response to PUT https://api.hetzner.com/v1/storage_boxes/{id}/snapshots/{snapshot_id} | Response to DELETE https://api.hetzner.com/v1/storage_boxes/{id}/snapshots/{snapshot_id} | Response to GET https://api.hetzner.com/v1/storage_box_types | Response to GET https://api.hetzner.com/v1/storage_box_types/{id}",
+        "description": "Response to GET https://api.hetzner.cloud/v1/actions | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/actions/{action_id} | Response to GET https://api.hetzner.cloud/v1/certificates | Response to POST https://api.hetzner.cloud/v1/certificates | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/actions | Response to GET https://api.hetzner.cloud/v1/certificates/{id} | Response to PUT https://api.hetzner.cloud/v1/certificates/{id} | Response to DELETE https://api.hetzner.cloud/v1/certificates/{id} | Response to POST https://api.hetzner.cloud/v1/certificates/{id}/actions/retry | Response to GET https://api.hetzner.cloud/v1/datacenters | Response to GET https://api.hetzner.cloud/v1/datacenters/{id} | Response to GET https://api.hetzner.cloud/v1/firewalls | Response to POST https://api.hetzner.cloud/v1/firewalls | Response to GET https://api.hetzner.cloud/v1/firewalls/{id} | Response to PUT https://api.hetzner.cloud/v1/firewalls/{id} | Response to DELETE https://api.hetzner.cloud/v1/firewalls/{id} | Response to POST https://api.hetzner.cloud/v1/firewalls/{id}/actions/apply_to_resources | Response to POST https://api.hetzner.cloud/v1/firewalls/{id}/actions/remove_from_resources | Response to POST https://api.hetzner.cloud/v1/firewalls/{id}/actions/set_rules | Response to GET https://api.hetzner.cloud/v1/floating_ips | Response to POST https://api.hetzner.cloud/v1/floating_ips | Response to GET https://api.hetzner.cloud/v1/floating_ips/{id} | Response to PUT https://api.hetzner.cloud/v1/floating_ips/{id} | Response to DELETE https://api.hetzner.cloud/v1/floating_ips/{id} | Response to POST https://api.hetzner.cloud/v1/floating_ips/{id}/actions/assign | Response to POST https://api.hetzner.cloud/v1/floating_ips/{id}/actions/change_dns_ptr | Response to POST https://api.hetzner.cloud/v1/floating_ips/{id}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/floating_ips/{id}/actions/unassign | Response to GET https://api.hetzner.cloud/v1/images | Response to GET https://api.hetzner.cloud/v1/images/{id} | Response to PUT https://api.hetzner.cloud/v1/images/{id} | Response to DELETE https://api.hetzner.cloud/v1/images/{id} | Response to POST https://api.hetzner.cloud/v1/images/{id}/actions/change_protection | Response to GET https://api.hetzner.cloud/v1/isos | Response to GET https://api.hetzner.cloud/v1/isos/{id} | Response to GET https://api.hetzner.cloud/v1/load_balancer_types | Response to GET https://api.hetzner.cloud/v1/load_balancer_types/{id} | Response to GET https://api.hetzner.cloud/v1/load_balancers | Response to POST https://api.hetzner.cloud/v1/load_balancers | Response to GET https://api.hetzner.cloud/v1/load_balancers/{id} | Response to PUT https://api.hetzner.cloud/v1/load_balancers/{id} | Response to DELETE https://api.hetzner.cloud/v1/load_balancers/{id} | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/add_service | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/add_target | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/attach_to_network | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/change_algorithm | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/change_dns_ptr | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/change_type | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/delete_service | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/detach_from_network | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/disable_public_interface | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/enable_public_interface | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/remove_target | Response to POST https://api.hetzner.cloud/v1/load_balancers/{id}/actions/update_service | Response to GET https://api.hetzner.cloud/v1/load_balancers/{id}/metrics | Response to GET https://api.hetzner.cloud/v1/locations | Response to GET https://api.hetzner.cloud/v1/locations/{id} | Response to GET https://api.hetzner.cloud/v1/networks | Response to POST https://api.hetzner.cloud/v1/networks | Response to GET https://api.hetzner.cloud/v1/networks/{id} | Response to PUT https://api.hetzner.cloud/v1/networks/{id} | Response to DELETE https://api.hetzner.cloud/v1/networks/{id} | Response to POST https://api.hetzner.cloud/v1/networks/{id}/actions/add_route | Response to POST https://api.hetzner.cloud/v1/networks/{id}/actions/add_subnet | Response to POST https://api.hetzner.cloud/v1/networks/{id}/actions/change_ip_range | Response to POST https://api.hetzner.cloud/v1/networks/{id}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/networks/{id}/actions/delete_route | Response to POST https://api.hetzner.cloud/v1/networks/{id}/actions/delete_subnet | Response to GET https://api.hetzner.cloud/v1/networks/{id}/members | Response to GET https://api.hetzner.cloud/v1/placement_groups | Response to POST https://api.hetzner.cloud/v1/placement_groups | Response to GET https://api.hetzner.cloud/v1/placement_groups/{id} | Response to PUT https://api.hetzner.cloud/v1/placement_groups/{id} | Response to DELETE https://api.hetzner.cloud/v1/placement_groups/{id} | Response to GET https://api.hetzner.cloud/v1/pricing | Response to GET https://api.hetzner.cloud/v1/primary_ips | Response to POST https://api.hetzner.cloud/v1/primary_ips | Response to GET https://api.hetzner.cloud/v1/primary_ips/{id} | Response to PUT https://api.hetzner.cloud/v1/primary_ips/{id} | Response to DELETE https://api.hetzner.cloud/v1/primary_ips/{id} | Response to POST https://api.hetzner.cloud/v1/primary_ips/{id}/actions/assign | Response to POST https://api.hetzner.cloud/v1/primary_ips/{id}/actions/change_dns_ptr | Response to POST https://api.hetzner.cloud/v1/primary_ips/{id}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/primary_ips/{id}/actions/unassign | Response to GET https://api.hetzner.cloud/v1/server_types | Response to GET https://api.hetzner.cloud/v1/server_types/{id} | Response to GET https://api.hetzner.cloud/v1/servers | Response to POST https://api.hetzner.cloud/v1/servers | Response to GET https://api.hetzner.cloud/v1/servers/{id} | Response to PUT https://api.hetzner.cloud/v1/servers/{id} | Response to DELETE https://api.hetzner.cloud/v1/servers/{id} | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/add_to_placement_group | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/attach_iso | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/attach_to_network | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/change_alias_ips | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/change_dns_ptr | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/change_type | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/create_image | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/detach_from_network | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/detach_iso | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/disable_backup | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/disable_rescue | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/enable_backup | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/enable_rescue | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/poweroff | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/poweron | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/reboot | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/rebuild | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/remove_from_placement_group | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/request_console | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/reset | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/reset_password | Response to POST https://api.hetzner.cloud/v1/servers/{id}/actions/shutdown | Response to GET https://api.hetzner.cloud/v1/servers/{id}/metrics | Response to GET https://api.hetzner.cloud/v1/ssh_keys | Response to POST https://api.hetzner.cloud/v1/ssh_keys | Response to GET https://api.hetzner.cloud/v1/ssh_keys/{id} | Response to PUT https://api.hetzner.cloud/v1/ssh_keys/{id} | Response to DELETE https://api.hetzner.cloud/v1/ssh_keys/{id} | Response to GET https://api.hetzner.cloud/v1/volumes | Response to POST https://api.hetzner.cloud/v1/volumes | Response to GET https://api.hetzner.cloud/v1/volumes/{id} | Response to PUT https://api.hetzner.cloud/v1/volumes/{id} | Response to DELETE https://api.hetzner.cloud/v1/volumes/{id} | Response to POST https://api.hetzner.cloud/v1/volumes/{id}/actions/attach | Response to POST https://api.hetzner.cloud/v1/volumes/{id}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/volumes/{id}/actions/detach | Response to POST https://api.hetzner.cloud/v1/volumes/{id}/actions/resize | Response to GET https://api.hetzner.cloud/v1/zones | Response to POST https://api.hetzner.cloud/v1/zones | Response to GET https://api.hetzner.cloud/v1/zones/{id_or_name} | Response to PUT https://api.hetzner.cloud/v1/zones/{id_or_name} | Response to DELETE https://api.hetzner.cloud/v1/zones/{id_or_name} | Response to GET https://api.hetzner.cloud/v1/zones/{id_or_name}/zonefile | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/actions/change_primary_nameservers | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/actions/change_ttl | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/actions/import_zonefile | Response to GET https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets | Response to GET https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type} | Response to PUT https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type} | Response to DELETE https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type} | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/change_protection | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/change_ttl | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/set_records | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/add_records | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/remove_records | Response to POST https://api.hetzner.cloud/v1/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/update_records | Response to GET https://api.hetzner.com/v1/inference_models | Response to GET https://api.hetzner.com/v1/inference_models/{id} | Response to GET https://api.hetzner.com/v1/inference_token_types | Response to GET https://api.hetzner.com/v1/inference_token_types/{id} | Response to GET https://api.hetzner.com/v1/inference_tokens | Response to POST https://api.hetzner.com/v1/inference_tokens | Response to GET https://api.hetzner.com/v1/inference_tokens/{id} | Response to PUT https://api.hetzner.com/v1/inference_tokens/{id} | Response to DELETE https://api.hetzner.com/v1/inference_tokens/{id} | Response to GET https://api.hetzner.com/v1/inference_tokens/{id}/models | Response to GET https://api.hetzner.com/v1/storage_boxes | Response to POST https://api.hetzner.com/v1/storage_boxes | Response to GET https://api.hetzner.com/v1/storage_boxes/{id} | Response to PUT https://api.hetzner.com/v1/storage_boxes/{id} | Response to DELETE https://api.hetzner.com/v1/storage_boxes/{id} | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/folders | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/actions/change_protection | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/actions/change_type | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts/{subaccount_id}/actions/reset_subaccount_password | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts/{subaccount_id}/actions/update_access_settings | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/actions/rollback_snapshot | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/actions/disable_snapshot_plan | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/actions/enable_snapshot_plan | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts/{subaccount_id} | Response to PUT https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts/{subaccount_id} | Response to DELETE https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts/{subaccount_id} | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/subaccounts/{subaccount_id}/actions/change_home_directory | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/snapshots | Response to POST https://api.hetzner.com/v1/storage_boxes/{id}/snapshots | Response to GET https://api.hetzner.com/v1/storage_boxes/{id}/snapshots/{snapshot_id} | Response to PUT https://api.hetzner.com/v1/storage_boxes/{id}/snapshots/{snapshot_id} | Response to DELETE https://api.hetzner.com/v1/storage_boxes/{id}/snapshots/{snapshot_id} | Response to GET https://api.hetzner.com/v1/storage_box_types | Response to GET https://api.hetzner.com/v1/storage_box_types/{id}",
         "example": {
           "error": {
             "code": "unauthorized",
@@ -3664,6 +3742,141 @@
             "$ref": "#/components/schemas/image"
           }
         },
+        "type": "object"
+      },
+      "get_inference_model_response": {
+        "additionalProperties": false,
+        "description": "Response to GET https://api.hetzner.com/v1/inference_models/{id}",
+        "properties": {
+          "inference_model": {
+            "allOf": [
+              {
+                "properties": {
+                  "category": {
+                    "description": "Category of the Inference Model.",
+                    "example": "public",
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "context_size": {
+                    "description": "Context window of the Inference Model in tokens. `null` if not known.",
+                    "example": 32768,
+                    "nullable": true,
+                    "type": "integer"
+                  },
+                  "deprecation": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/deprecation_info"
+                      }
+                    ],
+                    "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+                    "nullable": true
+                  },
+                  "description": {
+                    "description": "Name of the Inference Model for display. Use `name` in an inference request.",
+                    "example": "Qwen3.8 27B",
+                    "type": "string"
+                  },
+                  "icon": {
+                    "description": "Icon of the Inference Model as a base64 encoded SVG image. `null` if there is no icon.",
+                    "example": null,
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Name of the Inference Model. Use it verbatim as the model in an inference request.",
+                    "example": "Qwen/Qwen3.8-27B",
+                    "type": "string"
+                  },
+                  "parameter_size": {
+                    "description": "Parameter size of the Inference Model, as a label. `null` if not known.",
+                    "example": "27B",
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "quantization": {
+                    "description": "Quantization of the Inference Model. `null` if not known.",
+                    "example": "BF16",
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "tasks": {
+                    "description": "Tasks of the Inference Model. `null` if not known.",
+                    "example": [
+                      "chat",
+                      "code",
+                      "tool_calling"
+                    ],
+                    "items": {
+                      "type": "string"
+                    },
+                    "nullable": true,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "category",
+                  "context_size",
+                  "deprecation",
+                  "description",
+                  "icon",
+                  "id",
+                  "name",
+                  "parameter_size",
+                  "quantization",
+                  "tasks"
+                ],
+                "title": "InferenceModelBase",
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "prices": {
+                    "$ref": "#/components/schemas/inference_model_unit_prices"
+                  }
+                },
+                "required": [
+                  "prices"
+                ],
+                "type": "object"
+              }
+            ],
+            "title": "InferenceModel"
+          }
+        },
+        "required": [
+          "inference_model"
+        ],
+        "title": "InferenceModelResponse",
+        "type": "object"
+      },
+      "get_inference_token_response": {
+        "additionalProperties": false,
+        "description": "Response to GET https://api.hetzner.com/v1/inference_tokens/{id}",
+        "properties": {
+          "inference_token": {
+            "$ref": "#/components/schemas/inference_token"
+          }
+        },
+        "required": [
+          "inference_token"
+        ],
+        "title": "InferenceTokenResponse",
+        "type": "object"
+      },
+      "get_inference_token_type_response": {
+        "additionalProperties": false,
+        "description": "Response to GET https://api.hetzner.com/v1/inference_token_types/{id}",
+        "properties": {
+          "inference_token_type": {
+            "$ref": "#/components/schemas/inference_token_type"
+          }
+        },
+        "required": [
+          "inference_token_type"
+        ],
+        "title": "InferenceTokenTypeResponse",
         "type": "object"
       },
       "get_iso_response": {
@@ -4281,6 +4494,251 @@
         "title": "ActionResponse",
         "type": "object"
       },
+      "inference_model_unit_prices": {
+        "additionalProperties": false,
+        "description": "Prices of the Inference Model for unbatched and for batched requests.\n",
+        "example": {
+          "batched": {
+            "cached": null,
+            "hours": null,
+            "input": null,
+            "output": null
+          },
+          "unbatched": {
+            "cached": {
+              "gross": "0.0595",
+              "net": "0.0500"
+            },
+            "hours": null,
+            "input": {
+              "gross": "0.2975",
+              "net": "0.2500"
+            },
+            "output": {
+              "gross": "0.7140",
+              "net": "0.6000"
+            }
+          }
+        },
+        "properties": {
+          "batched": {
+            "$ref": "#/components/schemas/inference_model_unit_prices_inner"
+          },
+          "unbatched": {
+            "$ref": "#/components/schemas/inference_model_unit_prices_inner"
+          }
+        },
+        "required": [
+          "batched",
+          "unbatched"
+        ],
+        "title": "InferenceModelPrices",
+        "type": "object"
+      },
+      "inference_model_unit_prices_inner": {
+        "additionalProperties": false,
+        "description": "Prices for unbatched requests. | Prices for batched requests. Every price is `null` if the Inference Model has no batched prices.",
+        "example": {
+          "cached": {
+            "gross": "0.0595",
+            "net": "0.0500"
+          },
+          "hours": null,
+          "input": {
+            "gross": "0.2975",
+            "net": "0.2500"
+          },
+          "output": {
+            "gross": "0.7140",
+            "net": "0.6000"
+          }
+        },
+        "properties": {
+          "cached": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/price"
+              }
+            ],
+            "description": "Price per 1,000,000 prompt tokens served from cache, without and with VAT.",
+            "nullable": true
+          },
+          "hours": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/price"
+              }
+            ],
+            "description": "Price per hour of audio, without and with VAT.",
+            "nullable": true
+          },
+          "input": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/price"
+              }
+            ],
+            "description": "Price per 1,000,000 prompt tokens not served from cache, without and with VAT.",
+            "nullable": true
+          },
+          "output": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/price"
+              }
+            ],
+            "description": "Price per 1,000,000 completion tokens, without and with VAT.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "cached",
+          "hours",
+          "input",
+          "output"
+        ],
+        "title": "InferenceModelUnitPrices",
+        "type": "object"
+      },
+      "inference_token": {
+        "additionalProperties": false,
+        "properties": {
+          "cost_cap": {
+            "additionalProperties": false,
+            "description": "Monthly cost cap of the Inference Token without VAT. `null` for an Inference Token Type of kind `subscription`.\n\nThe cap applies to the cost without VAT. It is not a hard limit: requests that started below the cap complete, and usage is recorded with a delay, so `usage` can exceed `cost_cap`.\n",
+            "nullable": true,
+            "properties": {
+              "net": {
+                "description": "Amount without VAT.",
+                "example": "100.00",
+                "format": "decimal",
+                "type": "string"
+              }
+            },
+            "required": [
+              "net"
+            ],
+            "type": "object"
+          },
+          "created": {
+            "description": "Point in time when the Resource was created (in [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) format).",
+            "example": "2016-01-30T23:55:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "inference_token_type": {
+            "$ref": "#/components/schemas/inference_token_type"
+          },
+          "key_prefix": {
+            "description": "Start of the key: `hit_` followed by the next 8 characters. Near-unique, but not guaranteed to be unique.\n",
+            "example": "hit_a1b2c3d4",
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/labels"
+          },
+          "name": {
+            "description": "Name of the Inference Token.\n\n- Must be unique per Project.\n- Must be 1-192 characters long.\n- Must only contain lower case characters, numbers, and the characters `-`, `_` and `.`.\n- Must not consist of numbers only.\n- Must not start with `hetzner.cloud`, `hetzner.de` or `hetzner.com`.\n",
+            "example": "prod-chatbot",
+            "maxLength": 192,
+            "minLength": 1,
+            "pattern": "^[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/price"
+          }
+        },
+        "required": [
+          "cost_cap",
+          "created",
+          "id",
+          "inference_token_type",
+          "key_prefix",
+          "labels",
+          "name",
+          "usage"
+        ],
+        "title": "InferenceToken",
+        "type": "object"
+      },
+      "inference_token_type": {
+        "additionalProperties": false,
+        "description": "Inference Token Type of the Inference Token, priced in the currency of the account. Cannot be changed after creation.\n",
+        "properties": {
+          "available": {
+            "description": "Whether Inference Tokens of this type can currently be created. `false` while the type is temporarily unavailable; existing Inference Tokens of this type are not affected.\n",
+            "example": true,
+            "type": "boolean"
+          },
+          "deprecation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/deprecation_info"
+              }
+            ],
+            "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+            "nullable": true
+          },
+          "description": {
+            "description": "Description of the Inference Token Type.",
+            "example": "Usage-based",
+            "type": "string"
+          },
+          "kind": {
+            "description": "How an Inference Token of this type is billed. `usage_based` tokens are billed per use of an Inference Model and take a `cost_cap`. `subscription` tokens are billed at the fee in `prices` and take no `cost_cap`.\n",
+            "enum": [
+              "subscription",
+              "usage_based"
+            ],
+            "example": "usage_based",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the Inference Token Type.",
+            "example": "usgb",
+            "type": "string"
+          },
+          "prices": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/inference_token_type_prices"
+              }
+            ],
+            "description": "Prices of an Inference Token of this type. `null` if there is no price in the currency of the account.\n",
+            "nullable": true
+          }
+        },
+        "required": [
+          "available",
+          "deprecation",
+          "description",
+          "id",
+          "kind",
+          "name",
+          "prices"
+        ],
+        "title": "InferenceTokenType",
+        "type": "object"
+      },
+      "inference_token_type_prices": {
+        "additionalProperties": false,
+        "description": "Prices of an Inference Token of this type. `null` if there is no price in the currency of the account.\n",
+        "properties": {
+          "hourly": {
+            "$ref": "#/components/schemas/price"
+          },
+          "monthly": {
+            "$ref": "#/components/schemas/price"
+          }
+        },
+        "required": [
+          "hourly",
+          "monthly"
+        ],
+        "title": "InferenceTokenTypePrices",
+        "type": "object"
+      },
       "ip_type": {
         "description": "The Floating IP type. | Type of Primary IP the price is for. | Type of Floating IP the price is for. | Primary IP type.",
         "enum": [
@@ -4591,6 +5049,496 @@
           "images",
           "meta"
         ],
+        "type": "object"
+      },
+      "list_inference_models_of_inference_token_response": {
+        "additionalProperties": false,
+        "description": "Response to GET https://api.hetzner.com/v1/inference_tokens/{id}/models",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/meta"
+          },
+          "models": {
+            "items": {
+              "allOf": [
+                {
+                  "properties": {
+                    "category": {
+                      "description": "Category of the Inference Model.",
+                      "example": "public",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "context_size": {
+                      "description": "Context window of the Inference Model in tokens. `null` if not known.",
+                      "example": 32768,
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "deprecation": {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/deprecation_info"
+                        }
+                      ],
+                      "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+                      "nullable": true
+                    },
+                    "description": {
+                      "description": "Name of the Inference Model for display. Use `name` in an inference request.",
+                      "example": "Qwen3.8 27B",
+                      "type": "string"
+                    },
+                    "icon": {
+                      "description": "Icon of the Inference Model as a base64 encoded SVG image. `null` if there is no icon.",
+                      "example": null,
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "name": {
+                      "description": "Name of the Inference Model. Use it verbatim as the model in an inference request.",
+                      "example": "Qwen/Qwen3.8-27B",
+                      "type": "string"
+                    },
+                    "parameter_size": {
+                      "description": "Parameter size of the Inference Model, as a label. `null` if not known.",
+                      "example": "27B",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "quantization": {
+                      "description": "Quantization of the Inference Model. `null` if not known.",
+                      "example": "BF16",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "tasks": {
+                      "description": "Tasks of the Inference Model. `null` if not known.",
+                      "example": [
+                        "chat",
+                        "code",
+                        "tool_calling"
+                      ],
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "context_size",
+                    "deprecation",
+                    "description",
+                    "icon",
+                    "id",
+                    "inference_token",
+                    "name",
+                    "parameter_size",
+                    "quantization",
+                    "tasks"
+                  ],
+                  "title": "InferenceModelBase",
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "request_limit": {
+                      "description": "Requests per minute the Inference Token may send to this Inference Model. The limit applies to the Inference Token as a whole: requests to all models count against it.\n",
+                      "example": 100,
+                      "type": "integer"
+                    },
+                    "usages": {
+                      "additionalProperties": false,
+                      "description": "Usage per billed unit, including unused ones, for unbatched and for batched requests.",
+                      "properties": {
+                        "batched": {
+                          "additionalProperties": false,
+                          "description": "Usage of batched requests. Every billed unit is `null` if the Inference Model has no batched prices.",
+                          "properties": {
+                            "cached": {
+                              "additionalProperties": false,
+                              "description": "Usage of prompt tokens served from cache.",
+                              "nullable": true,
+                              "properties": {
+                                "amount": {
+                                  "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                                  "example": "12400000",
+                                  "format": "decimal",
+                                  "type": "string"
+                                },
+                                "usage": {
+                                  "$ref": "#/components/schemas/price"
+                                }
+                              },
+                              "required": [
+                                "amount",
+                                "usage"
+                              ],
+                              "title": "InferenceTokenModelUsageNullable",
+                              "type": "object"
+                            },
+                            "hours": {
+                              "additionalProperties": false,
+                              "description": "Usage of audio.",
+                              "nullable": true,
+                              "properties": {
+                                "amount": {
+                                  "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                                  "example": "12400000",
+                                  "format": "decimal",
+                                  "type": "string"
+                                },
+                                "usage": {
+                                  "$ref": "#/components/schemas/price"
+                                }
+                              },
+                              "required": [
+                                "amount",
+                                "usage"
+                              ],
+                              "title": "InferenceTokenModelUsageNullable",
+                              "type": "object"
+                            },
+                            "input": {
+                              "additionalProperties": false,
+                              "description": "Usage of prompt tokens not served from cache.",
+                              "nullable": true,
+                              "properties": {
+                                "amount": {
+                                  "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                                  "example": "12400000",
+                                  "format": "decimal",
+                                  "type": "string"
+                                },
+                                "usage": {
+                                  "$ref": "#/components/schemas/price"
+                                }
+                              },
+                              "required": [
+                                "amount",
+                                "usage"
+                              ],
+                              "title": "InferenceTokenModelUsageNullable",
+                              "type": "object"
+                            },
+                            "output": {
+                              "additionalProperties": false,
+                              "description": "Usage of completion tokens.",
+                              "nullable": true,
+                              "properties": {
+                                "amount": {
+                                  "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                                  "example": "12400000",
+                                  "format": "decimal",
+                                  "type": "string"
+                                },
+                                "usage": {
+                                  "$ref": "#/components/schemas/price"
+                                }
+                              },
+                              "required": [
+                                "amount",
+                                "usage"
+                              ],
+                              "title": "InferenceTokenModelUsageNullable",
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "cached",
+                            "hours",
+                            "input",
+                            "output"
+                          ],
+                          "title": "InferenceTokenModelUsages",
+                          "type": "object"
+                        },
+                        "unbatched": {
+                          "additionalProperties": false,
+                          "description": "Usage of unbatched requests.",
+                          "properties": {
+                            "cached": {
+                              "additionalProperties": false,
+                              "description": "Usage of prompt tokens served from cache.",
+                              "nullable": true,
+                              "properties": {
+                                "amount": {
+                                  "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                                  "example": "12400000",
+                                  "format": "decimal",
+                                  "type": "string"
+                                },
+                                "usage": {
+                                  "$ref": "#/components/schemas/price"
+                                }
+                              },
+                              "required": [
+                                "amount",
+                                "usage"
+                              ],
+                              "title": "InferenceTokenModelUsageNullable",
+                              "type": "object"
+                            },
+                            "hours": {
+                              "additionalProperties": false,
+                              "description": "Usage of audio.",
+                              "nullable": true,
+                              "properties": {
+                                "amount": {
+                                  "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                                  "example": "12400000",
+                                  "format": "decimal",
+                                  "type": "string"
+                                },
+                                "usage": {
+                                  "$ref": "#/components/schemas/price"
+                                }
+                              },
+                              "required": [
+                                "amount",
+                                "usage"
+                              ],
+                              "title": "InferenceTokenModelUsageNullable",
+                              "type": "object"
+                            },
+                            "input": {
+                              "additionalProperties": false,
+                              "description": "Usage of prompt tokens not served from cache.",
+                              "nullable": true,
+                              "properties": {
+                                "amount": {
+                                  "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                                  "example": "12400000",
+                                  "format": "decimal",
+                                  "type": "string"
+                                },
+                                "usage": {
+                                  "$ref": "#/components/schemas/price"
+                                }
+                              },
+                              "required": [
+                                "amount",
+                                "usage"
+                              ],
+                              "title": "InferenceTokenModelUsageNullable",
+                              "type": "object"
+                            },
+                            "output": {
+                              "additionalProperties": false,
+                              "description": "Usage of completion tokens.",
+                              "nullable": true,
+                              "properties": {
+                                "amount": {
+                                  "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                                  "example": "12400000",
+                                  "format": "decimal",
+                                  "type": "string"
+                                },
+                                "usage": {
+                                  "$ref": "#/components/schemas/price"
+                                }
+                              },
+                              "required": [
+                                "amount",
+                                "usage"
+                              ],
+                              "title": "InferenceTokenModelUsageNullable",
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "cached",
+                            "hours",
+                            "input",
+                            "output"
+                          ],
+                          "title": "InferenceTokenModelUsages",
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "batched",
+                        "unbatched"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "request_limit",
+                    "usages"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "An Inference Model the Inference Token may call, with its usage in the current UTC month.\n",
+              "title": "InferenceTokenModel"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "meta",
+          "models"
+        ],
+        "title": "InferenceTokenModelListResponse",
+        "type": "object"
+      },
+      "list_inference_models_response": {
+        "additionalProperties": false,
+        "description": "Response to GET https://api.hetzner.com/v1/inference_models",
+        "properties": {
+          "inference_models": {
+            "items": {
+              "allOf": [
+                {
+                  "properties": {
+                    "category": {
+                      "description": "Category of the Inference Model.",
+                      "example": "public",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "context_size": {
+                      "description": "Context window of the Inference Model in tokens. `null` if not known.",
+                      "example": 32768,
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "deprecation": {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/deprecation_info"
+                        }
+                      ],
+                      "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+                      "nullable": true
+                    },
+                    "description": {
+                      "description": "Name of the Inference Model for display. Use `name` in an inference request.",
+                      "example": "Qwen3.8 27B",
+                      "type": "string"
+                    },
+                    "icon": {
+                      "description": "Icon of the Inference Model as a base64 encoded SVG image. `null` if there is no icon.",
+                      "example": null,
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "name": {
+                      "description": "Name of the Inference Model. Use it verbatim as the model in an inference request.",
+                      "example": "Qwen/Qwen3.8-27B",
+                      "type": "string"
+                    },
+                    "parameter_size": {
+                      "description": "Parameter size of the Inference Model, as a label. `null` if not known.",
+                      "example": "27B",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "quantization": {
+                      "description": "Quantization of the Inference Model. `null` if not known.",
+                      "example": "BF16",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "tasks": {
+                      "description": "Tasks of the Inference Model. `null` if not known.",
+                      "example": [
+                        "chat",
+                        "code",
+                        "tool_calling"
+                      ],
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "context_size",
+                    "deprecation",
+                    "description",
+                    "icon",
+                    "id",
+                    "name",
+                    "parameter_size",
+                    "quantization",
+                    "tasks"
+                  ],
+                  "title": "InferenceModelBase",
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "prices": {
+                      "$ref": "#/components/schemas/inference_model_unit_prices"
+                    }
+                  },
+                  "required": [
+                    "prices"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "title": "InferenceModel"
+            },
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/meta"
+          }
+        },
+        "required": [
+          "inference_models",
+          "meta"
+        ],
+        "title": "InferenceModelListResponse",
+        "type": "object"
+      },
+      "list_inference_token_types_response": {
+        "additionalProperties": false,
+        "description": "Response to GET https://api.hetzner.com/v1/inference_token_types",
+        "properties": {
+          "inference_token_types": {
+            "items": {
+              "$ref": "#/components/schemas/inference_token_type"
+            },
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/meta"
+          }
+        },
+        "required": [
+          "inference_token_types",
+          "meta"
+        ],
+        "title": "InferenceTokenTypeListResponse",
+        "type": "object"
+      },
+      "list_inference_tokens_response": {
+        "additionalProperties": false,
+        "description": "Response to GET https://api.hetzner.com/v1/inference_tokens",
+        "properties": {
+          "inference_tokens": {
+            "items": {
+              "$ref": "#/components/schemas/inference_token"
+            },
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/meta"
+          }
+        },
+        "required": [
+          "inference_tokens",
+          "meta"
+        ],
+        "title": "InferenceTokenListResponse",
         "type": "object"
       },
       "list_isos_response": {
@@ -6027,7 +6975,7 @@
               "2??",
               "3??"
             ],
-            "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+            "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row. | List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
             "example": [
               "2??",
               "3??"
@@ -6856,7 +7804,7 @@
         "type": "object"
       },
       "price": {
-        "description": "Hourly price in this Location. | Monthly price in this Location. | Additional traffic price per TB in this Location. | Price of Images per GB/month. | Price of Volumes per GB/month. | Price of one Floating IP per month. | Setup fee in this Location.",
+        "description": "Hourly price in this Location. | Monthly price in this Location. | Additional traffic price per TB in this Location. | Price of Images per GB/month. | Price of Volumes per GB/month. | Price of one Floating IP per month. | Price per 1,000,000 prompt tokens not served from cache, without and with VAT. | Price per 1,000,000 prompt tokens served from cache, without and with VAT. | Price per 1,000,000 completion tokens, without and with VAT. | Price per hour of audio, without and with VAT. | Hourly fee of an Inference Token of this type, without and with VAT. `0` for kind `usage_based`, whose usage is billed per Inference Model.\n | Estimated monthly fee without and with VAT. `0` for kind `usage_based`.\n | Cost of the usage of the Inference Token in the current UTC month, without and with VAT. `0` for an Inference Token Type of kind `subscription`, which is billed at the fee of its type instead.\n | Cost of the billed unit in the current UTC month, without and with VAT. `0` for an Inference Token Type of kind `subscription`.\n | Setup fee in this Location.",
         "properties": {
           "gross": {
             "description": "Price with VAT added.",
@@ -7241,6 +8189,57 @@
             "$ref": "#/components/schemas/image"
           }
         },
+        "type": "object"
+      },
+      "replace_inference_token_request": {
+        "additionalProperties": false,
+        "description": "Request for PUT https://api.hetzner.com/v1/inference_tokens/{id}",
+        "properties": {
+          "cost_cap": {
+            "additionalProperties": false,
+            "description": "Monthly cost cap of the Inference Token without VAT, in the currency of the account.\n\n- Must not be set for an Inference Token Type of kind `subscription`.\n- Must be between `1.00` and `20000.00`, with exactly two decimal places.\n- Must not be lower than `usage`.\n",
+            "properties": {
+              "net": {
+                "description": "Amount without VAT.",
+                "example": "100.00",
+                "format": "decimal",
+                "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "net"
+            ],
+            "title": "InferenceTokenCostCapRequest",
+            "type": "object"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/labels"
+          },
+          "name": {
+            "description": "Name of the Inference Token.\n\n- Must be unique per Project.\n- Must be 1-192 characters long.\n- Must only contain lower case characters, numbers, and the characters `-`, `_` and `.`.\n- Must not consist of numbers only.\n- Must not start with `hetzner.cloud`, `hetzner.de` or `hetzner.com`.\n",
+            "example": "prod-chatbot",
+            "maxLength": 192,
+            "minLength": 1,
+            "pattern": "^[a-z0-9._-]+$",
+            "type": "string"
+          }
+        },
+        "title": "InferenceTokenUpdateRequest",
+        "type": "object"
+      },
+      "replace_inference_token_response": {
+        "additionalProperties": false,
+        "description": "Response to PUT https://api.hetzner.com/v1/inference_tokens/{id}",
+        "properties": {
+          "inference_token": {
+            "$ref": "#/components/schemas/inference_token"
+          }
+        },
+        "required": [
+          "inference_token"
+        ],
+        "title": "InferenceTokenResponse",
         "type": "object"
       },
       "replace_load_balancer_request": {
@@ -35708,6 +36707,1204 @@
       "servers": [
         {
           "url": "https://api.hetzner.cloud/v1"
+        }
+      ]
+    },
+    "/inference_models": {
+      "get": {
+        "description": "Returns a paginated list of Inference Models with their prices without and with VAT, in the currency of the account.\n\nUse `name` to find an Inference Model by the name used in inference requests.\n",
+        "operationId": "list_inference_models",
+        "parameters": [
+          {
+            "description": "Filter resources by their name.\n\nThe response will only contain the resources\nmatching exactly the specified name.\n",
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number to return. For more information, see \"Pagination\".",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "format": "int64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of entries returned per page. For more information, see \"Pagination\".",
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "example": 25,
+              "format": "int64",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "default": {
+                    "value": {
+                      "inference_models": [
+                        {
+                          "category": "public",
+                          "context_size": 32768,
+                          "deprecation": null,
+                          "description": "Qwen3.8 27B",
+                          "icon": null,
+                          "id": 7,
+                          "name": "Qwen/Qwen3.8-27B",
+                          "parameter_size": "27B",
+                          "prices": {
+                            "batched": {
+                              "cached": null,
+                              "hours": null,
+                              "input": null,
+                              "output": null
+                            },
+                            "unbatched": {
+                              "cached": {
+                                "gross": "0.0595",
+                                "net": "0.0500"
+                              },
+                              "hours": null,
+                              "input": {
+                                "gross": "0.2975",
+                                "net": "0.2500"
+                              },
+                              "output": {
+                                "gross": "0.7140",
+                                "net": "0.6000"
+                              }
+                            }
+                          },
+                          "quantization": "BF16",
+                          "tasks": [
+                            "chat",
+                            "code",
+                            "tool_calling"
+                          ]
+                        },
+                        {
+                          "category": "public",
+                          "context_size": 448,
+                          "deprecation": {
+                            "announced": "2026-08-01T00:00:00Z",
+                            "unavailable_after": "2027-02-01T00:00:00Z"
+                          },
+                          "description": "Whisper 1",
+                          "icon": null,
+                          "id": 9,
+                          "name": "openai/whisper-1",
+                          "parameter_size": "1.5B",
+                          "prices": {
+                            "batched": {
+                              "cached": null,
+                              "hours": null,
+                              "input": null,
+                              "output": null
+                            },
+                            "unbatched": {
+                              "cached": null,
+                              "hours": {
+                                "gross": "0.4284",
+                                "net": "0.3600"
+                              },
+                              "input": null,
+                              "output": null
+                            }
+                          },
+                          "quantization": "FP16",
+                          "tasks": [
+                            "transcription"
+                          ]
+                        }
+                      ],
+                      "meta": {
+                        "pagination": {
+                          "last_page": 1,
+                          "next_page": null,
+                          "page": 1,
+                          "per_page": 25,
+                          "previous_page": null,
+                          "total_entries": 2
+                        }
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/list_inference_models_response"
+                }
+              }
+            },
+            "description": "Request succeeded."
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a user error."
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a server error."
+          }
+        },
+        "summary": "List Inference Models",
+        "tags": [
+          "inference_models"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "Go",
+            "lang": "Go",
+            "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceModels, err := client.InferenceModel.All(ctx)\n}"
+          },
+          {
+            "label": "Python",
+            "lang": "Python",
+            "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_models = client.inference_models.get_all()"
+          },
+          {
+            "label": "CLI",
+            "lang": "Shell",
+            "source": "hcloud inference model list"
+          }
+        ]
+      },
+      "servers": [
+        {
+          "url": "https://api.hetzner.com/v1"
+        }
+      ]
+    },
+    "/inference_models/{id}": {
+      "get": {
+        "description": "Returns a specific Inference Model with its prices without and with VAT, in the currency of the account.\n",
+        "operationId": "get_inference_model",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "default": {
+                    "value": {
+                      "inference_model": {
+                        "category": "public",
+                        "context_size": 32768,
+                        "deprecation": null,
+                        "description": "Qwen3.8 27B",
+                        "icon": null,
+                        "id": 7,
+                        "name": "Qwen/Qwen3.8-27B",
+                        "parameter_size": "27B",
+                        "prices": {
+                          "batched": {
+                            "cached": null,
+                            "hours": null,
+                            "input": null,
+                            "output": null
+                          },
+                          "unbatched": {
+                            "cached": {
+                              "gross": "0.0595",
+                              "net": "0.0500"
+                            },
+                            "hours": null,
+                            "input": {
+                              "gross": "0.2975",
+                              "net": "0.2500"
+                            },
+                            "output": {
+                              "gross": "0.7140",
+                              "net": "0.6000"
+                            }
+                          }
+                        },
+                        "quantization": "BF16",
+                        "tasks": [
+                          "chat",
+                          "code",
+                          "tool_calling"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/get_inference_model_response"
+                }
+              }
+            },
+            "description": "Request succeeded."
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a user error."
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a server error."
+          }
+        },
+        "summary": "Get an Inference Model",
+        "tags": [
+          "inference_models"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "Go",
+            "lang": "Go",
+            "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceModel, _, err := client.InferenceModel.GetByID(ctx, 123)\n}"
+          },
+          {
+            "label": "Python",
+            "lang": "Python",
+            "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_model = client.inference_models.get_by_id(123)"
+          },
+          {
+            "label": "CLI",
+            "lang": "Shell",
+            "source": "hcloud inference model describe $INFERENCE_MODEL"
+          }
+        ]
+      },
+      "servers": [
+        {
+          "url": "https://api.hetzner.com/v1"
+        }
+      ]
+    },
+    "/inference_token_types": {
+      "get": {
+        "description": "Returns a paginated list of Inference Token Types with their hourly and estimated monthly prices without and with VAT, in the currency of the account.\n\nTemporarily unavailable types are included with `available` set to `false`.\n",
+        "operationId": "list_inference_token_types",
+        "parameters": [
+          {
+            "description": "Filter resources by their name.\n\nThe response will only contain the resources\nmatching exactly the specified name.\n",
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number to return. For more information, see \"Pagination\".",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "format": "int64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of entries returned per page. For more information, see \"Pagination\".",
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "example": 25,
+              "format": "int64",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "default": {
+                    "value": {
+                      "inference_token_types": [
+                        {
+                          "available": true,
+                          "deprecation": null,
+                          "description": "Usage-based",
+                          "id": 1,
+                          "kind": "usage_based",
+                          "name": "usgb",
+                          "prices": {
+                            "hourly": {
+                              "gross": "0.0000",
+                              "net": "0.0000"
+                            },
+                            "monthly": {
+                              "gross": "0.0000",
+                              "net": "0.0000"
+                            }
+                          }
+                        }
+                      ],
+                      "meta": {
+                        "pagination": {
+                          "last_page": 1,
+                          "next_page": null,
+                          "page": 1,
+                          "per_page": 25,
+                          "previous_page": null,
+                          "total_entries": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/list_inference_token_types_response"
+                }
+              }
+            },
+            "description": "Request succeeded."
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a user error."
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a server error."
+          }
+        },
+        "summary": "List Inference Token Types",
+        "tags": [
+          "inference_token_types"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "Go",
+            "lang": "Go",
+            "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceTokenTypes, err := client.InferenceTokenType.All(ctx)\n}"
+          },
+          {
+            "label": "Python",
+            "lang": "Python",
+            "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_token_types = client.inference_token_types.get_all()"
+          },
+          {
+            "label": "CLI",
+            "lang": "Shell",
+            "source": "hcloud inference token-type list"
+          }
+        ]
+      },
+      "servers": [
+        {
+          "url": "https://api.hetzner.com/v1"
+        }
+      ]
+    },
+    "/inference_token_types/{id}": {
+      "get": {
+        "description": "Returns a specific Inference Token Type with its hourly and estimated monthly prices without and with VAT, in the currency of the account.\n",
+        "operationId": "get_inference_token_type",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "default": {
+                    "value": {
+                      "inference_token_type": {
+                        "available": true,
+                        "deprecation": null,
+                        "description": "Usage-based",
+                        "id": 1,
+                        "kind": "usage_based",
+                        "name": "usgb",
+                        "prices": {
+                          "hourly": {
+                            "gross": "0.0000",
+                            "net": "0.0000"
+                          },
+                          "monthly": {
+                            "gross": "0.0000",
+                            "net": "0.0000"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/get_inference_token_type_response"
+                }
+              }
+            },
+            "description": "Request succeeded."
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a user error."
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a server error."
+          }
+        },
+        "summary": "Get an Inference Token Type",
+        "tags": [
+          "inference_token_types"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "Go",
+            "lang": "Go",
+            "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceTokenType, _, err := client.InferenceTokenType.GetByID(ctx, 123)\n}"
+          },
+          {
+            "label": "Python",
+            "lang": "Python",
+            "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_token_type = client.inference_token_types.get_by_id(123)"
+          },
+          {
+            "label": "CLI",
+            "lang": "Shell",
+            "source": "hcloud inference token-type describe $INFERENCE_TOKEN_TYPE"
+          }
+        ]
+      },
+      "servers": [
+        {
+          "url": "https://api.hetzner.com/v1"
+        }
+      ]
+    },
+    "/inference_tokens": {
+      "get": {
+        "description": "Returns a paginated list of Inference Tokens.\n",
+        "operationId": "list_inference_tokens",
+        "parameters": [
+          {
+            "description": "Filter resources by their name.\n\nThe response will only contain the resources\nmatching exactly the specified name.\n",
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter resources by labels.\n\nThe response will only contain resources matching the label selector.\nFor more information, see \"Label Selector\".\n",
+            "in": "query",
+            "name": "label_selector",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by the ID or name of an Inference Token Type.\n\nThe response will only contain Inference Tokens of that type.\n",
+            "in": "query",
+            "name": "inference_token_type",
+            "required": false,
+            "schema": {
+              "example": "usgb",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort resources by field and direction. May be used multiple times.\n\nFor more information, see \"Sorting\".\n",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "items": {
+                "enum": [
+                  "id",
+                  "id:asc",
+                  "id:desc",
+                  "name",
+                  "name:asc",
+                  "name:desc",
+                  "created",
+                  "created:asc",
+                  "created:desc"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Page number to return. For more information, see \"Pagination\".",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "format": "int64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of entries returned per page. For more information, see \"Pagination\".",
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "example": 25,
+              "format": "int64",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "default": {
+                    "value": {
+                      "inference_tokens": [
+                        {
+                          "cost_cap": {
+                            "net": "100.00"
+                          },
+                          "created": "2026-09-14T08:12:33Z",
+                          "id": 658676205486081,
+                          "inference_token_type": {
+                            "available": true,
+                            "deprecation": null,
+                            "description": "Usage-based",
+                            "id": 1,
+                            "kind": "usage_based",
+                            "name": "usgb",
+                            "prices": {
+                              "hourly": {
+                                "gross": "0.0000",
+                                "net": "0.0000"
+                              },
+                              "monthly": {
+                                "gross": "0.0000",
+                                "net": "0.0000"
+                              }
+                            }
+                          },
+                          "key_prefix": "hit_a1b2c3d4",
+                          "labels": {
+                            "env": "production"
+                          },
+                          "name": "prod-chatbot",
+                          "usage": {
+                            "gross": "6.5481",
+                            "net": "5.5026"
+                          }
+                        }
+                      ],
+                      "meta": {
+                        "pagination": {
+                          "last_page": 1,
+                          "next_page": null,
+                          "page": 1,
+                          "per_page": 25,
+                          "previous_page": null,
+                          "total_entries": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/list_inference_tokens_response"
+                }
+              }
+            },
+            "description": "Request succeeded."
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a user error."
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a server error."
+          }
+        },
+        "summary": "List Inference Tokens",
+        "tags": [
+          "inference_tokens"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "Go",
+            "lang": "Go",
+            "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceTokens, err := client.InferenceToken.All(ctx)\n}"
+          },
+          {
+            "label": "Python",
+            "lang": "Python",
+            "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_tokens = client.inference_tokens.get_all()"
+          },
+          {
+            "label": "CLI",
+            "lang": "Shell",
+            "source": "hcloud inference token list"
+          }
+        ]
+      },
+      "post": {
+        "description": "Creates an Inference Token.\n\nThe response contains the key of the Inference Token. It is only returned once and cannot be retrieved again.\n\n#### Operation specific errors\n\n| Status | Code | Description |\n| --- | --- | --- |\n| `403` | `resource_limit_exceeded` | The account has reached the maximum number of Inference Tokens, the requested `cost_cap` is too high for the account, or the Inference Token exceeds the account's limit. |\n| `412` | `resource_unavailable` | The Inference Token Type named as `inference_token_type` is temporarily unavailable or no longer available. |\n",
+        "operationId": "create_inference_token",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "default": {
+                  "value": {
+                    "cost_cap": {
+                      "net": "100.00"
+                    },
+                    "inference_token_type": "usgb",
+                    "labels": {
+                      "env": "production"
+                    },
+                    "name": "prod-chatbot"
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/create_inference_token_request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "default": {
+                    "value": {
+                      "inference_token": {
+                        "cost_cap": {
+                          "net": "100.00"
+                        },
+                        "created": "2026-09-14T08:12:33Z",
+                        "id": 658676205486081,
+                        "inference_token_type": {
+                          "available": true,
+                          "deprecation": null,
+                          "description": "Usage-based",
+                          "id": 1,
+                          "kind": "usage_based",
+                          "name": "usgb",
+                          "prices": {
+                            "hourly": {
+                              "gross": "0.0000",
+                              "net": "0.0000"
+                            },
+                            "monthly": {
+                              "gross": "0.0000",
+                              "net": "0.0000"
+                            }
+                          }
+                        },
+                        "key_prefix": "hit_a1b2c3d4",
+                        "labels": {
+                          "env": "production"
+                        },
+                        "name": "prod-chatbot",
+                        "usage": {
+                          "gross": "0.0000",
+                          "net": "0.0000"
+                        }
+                      },
+                      "key": "hit_a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/create_inference_token_response"
+                }
+              }
+            },
+            "description": "Request succeeded."
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a user error."
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a server error."
+          }
+        },
+        "summary": "Create an Inference Token",
+        "tags": [
+          "inference_tokens"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "Go",
+            "lang": "Go",
+            "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tresult, _, err := client.InferenceToken.Create(ctx, hcloud.InferenceTokenCreateOpts{\n\t\tName:               \"prod-chatbot\",\n\t\tInferenceTokenType: &hcloud.InferenceTokenType{Name: \"usgb\"},\n\t\tCostCap:            &hcloud.InferenceTokenOptsCostCap{Net: \"100.00\"},\n\t\tLabels: map[string]string{\n\t\t\t\"environment\":    \"prod\",\n\t\t\t\"example.com/my\": \"label\",\n\t\t\t\"just-a-key\":     \"\",\n\t\t},\n\t})\n\n\tinferenceToken := result.InferenceToken\n\tkey := result.Key\n}"
+          },
+          {
+            "label": "Python",
+            "lang": "Python",
+            "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\nfrom hcloud.inference_token_types import InferenceTokenType\nfrom hcloud.inference_tokens import InferenceTokenCostCap\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\nresponse = client.inference_tokens.create(\n    name=\"prod-chatbot\",\n    inference_token_type=InferenceTokenType(name=\"usgb\"),\n    cost_cap=InferenceTokenCostCap(net=\"100.00\"),\n    labels={\n        \"environment\": \"prod\",\n        \"example.com/my\": \"label\",\n        \"just-a-key\": \"\",\n    },\n)\n\ninference_token = response.inference_token\nkey = response.key"
+          },
+          {
+            "label": "CLI",
+            "lang": "Shell",
+            "source": "hcloud inference token create \\\n    --name \"prod-chatbot\" \\\n    --type \"usgb\" \\\n    --cost-cap \"100.00\" \\\n    --label \"environment=prod\" \\\n    --label \"example.com/my=label\" \\\n    --label \"just-a-key=\""
+          }
+        ]
+      },
+      "servers": [
+        {
+          "url": "https://api.hetzner.com/v1"
+        }
+      ]
+    },
+    "/inference_tokens/{id}": {
+      "delete": {
+        "description": "Deletes an Inference Token.\n\nRequests that are already in progress still complete and are billed.\n",
+        "operationId": "delete_inference_token",
+        "responses": {
+          "204": {
+            "description": "Request succeeded."
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a user error."
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a server error."
+          }
+        },
+        "summary": "Delete an Inference Token",
+        "tags": [
+          "inference_tokens"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "Go",
+            "lang": "Go",
+            "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\t_, err := client.InferenceToken.Delete(ctx, &hcloud.InferenceToken{ID: 123})\n}"
+          },
+          {
+            "label": "Python",
+            "lang": "Python",
+            "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\nfrom hcloud.inference_tokens import InferenceToken\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\nclient.inference_tokens.delete(inference_token=InferenceToken(id=123))"
+          },
+          {
+            "label": "CLI",
+            "lang": "Shell",
+            "source": "hcloud inference token delete $INFERENCE_TOKEN"
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns a single Inference Token.\n",
+        "operationId": "get_inference_token",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/get_inference_token_response"
+                }
+              }
+            },
+            "description": "Request succeeded."
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a user error."
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a server error."
+          }
+        },
+        "summary": "Get an Inference Token",
+        "tags": [
+          "inference_tokens"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "Go",
+            "lang": "Go",
+            "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceToken, _, err := client.InferenceToken.GetByID(ctx, 123)\n}"
+          },
+          {
+            "label": "Python",
+            "lang": "Python",
+            "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_token = client.inference_tokens.get_by_id(123)"
+          },
+          {
+            "label": "CLI",
+            "lang": "Shell",
+            "source": "hcloud inference token describe $INFERENCE_TOKEN"
+          }
+        ]
+      },
+      "put": {
+        "description": "Updates an Inference Token.\n\n#### Operation specific errors\n\n| Status | Code | Description |\n| --- | --- | --- |\n| `403` | `resource_limit_exceeded` | The requested `cost_cap` is too high for the account. |\n",
+        "operationId": "replace_inference_token",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "default": {
+                  "value": {
+                    "cost_cap": {
+                      "net": "250.00"
+                    },
+                    "name": "prod-chatbot-eu"
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/replace_inference_token_request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/replace_inference_token_response"
+                }
+              }
+            },
+            "description": "Request succeeded."
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a user error."
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a server error."
+          }
+        },
+        "summary": "Update an Inference Token",
+        "tags": [
+          "inference_tokens"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "Go",
+            "lang": "Go",
+            "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceToken, _, err := client.InferenceToken.Update(ctx, &hcloud.InferenceToken{ID: 123}, hcloud.InferenceTokenUpdateOpts{\n\t\tName:    \"prod-chatbot\",\n\t\tCostCap: &hcloud.InferenceTokenOptsCostCap{Net: \"100.00\"},\n\t\tLabels: map[string]string{\n\t\t\t\"environment\":    \"prod\",\n\t\t\t\"example.com/my\": \"label\",\n\t\t\t\"just-a-key\":     \"\",\n\t\t},\n\t})\n}"
+          },
+          {
+            "label": "Python",
+            "lang": "Python",
+            "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\nfrom hcloud.inference_tokens import InferenceToken, InferenceTokenCostCap\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_token = client.inference_tokens.update(\n    inference_token=InferenceToken(id=123),\n    name=\"prod-chatbot\",\n    cost_cap=InferenceTokenCostCap(net=\"100.00\"),\n    labels={\n        \"environment\": \"prod\",\n        \"example.com/my\": \"label\",\n        \"just-a-key\": \"\",\n    },\n)"
+          },
+          {
+            "label": "CLI",
+            "lang": "Shell",
+            "source": "hcloud inference token update $INFERENCE_TOKEN --name \"prod-chatbot\" --cost-cap \"100.00\"\nhcloud inference token add-label --overwrite $INFERENCE_TOKEN \\\n    \"environment=prod\" \"example.com/my=label\" \"just-a-key=\"\nhcloud inference token remove-label $INFERENCE_TOKEN \\\n    \"environment\" \"example.com\" \"just-a-key\""
+          }
+        ]
+      },
+      "servers": [
+        {
+          "url": "https://api.hetzner.com/v1"
+        }
+      ]
+    },
+    "/inference_tokens/{id}/models": {
+      "get": {
+        "description": "Returns a paginated list of Inference Models the Inference Token may call, with its usage in the current UTC month.\n",
+        "operationId": "list_inference_models_of_inference_token",
+        "parameters": [
+          {
+            "description": "Page number to return. For more information, see \"Pagination\".",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "format": "int64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of entries returned per page. For more information, see \"Pagination\".",
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "example": 25,
+              "format": "int64",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "default": {
+                    "value": {
+                      "meta": {
+                        "pagination": {
+                          "last_page": 1,
+                          "next_page": null,
+                          "page": 1,
+                          "per_page": 25,
+                          "previous_page": null,
+                          "total_entries": 1
+                        }
+                      },
+                      "models": [
+                        {
+                          "category": "public",
+                          "context_size": 32768,
+                          "deprecation": null,
+                          "description": "Qwen3.8 27B",
+                          "icon": null,
+                          "id": 7,
+                          "inference_token": 658676205486081,
+                          "name": "Qwen/Qwen3.8-27B",
+                          "parameter_size": "27B",
+                          "quantization": "BF16",
+                          "request_limit": 100,
+                          "tasks": [
+                            "chat",
+                            "code",
+                            "tool_calling"
+                          ],
+                          "usages": {
+                            "batched": {
+                              "cached": null,
+                              "hours": null,
+                              "input": null,
+                              "output": null
+                            },
+                            "unbatched": {
+                              "cached": {
+                                "amount": "800000",
+                                "usage": {
+                                  "gross": "0.0476",
+                                  "net": "0.0400"
+                                }
+                              },
+                              "hours": null,
+                              "input": {
+                                "amount": "12400000",
+                                "usage": {
+                                  "gross": "3.6890",
+                                  "net": "3.1000"
+                                }
+                              },
+                              "output": {
+                                "amount": "3100000",
+                                "usage": {
+                                  "gross": "2.2134",
+                                  "net": "1.8600"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/list_inference_models_of_inference_token_response"
+                }
+              }
+            },
+            "description": "Request succeeded."
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a user error."
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                }
+              }
+            },
+            "description": "Request failed with a server error."
+          }
+        },
+        "summary": "List the Inference Models of an Inference Token",
+        "tags": [
+          "inference_tokens"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "Go",
+            "lang": "Go",
+            "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tmodels, err := client.InferenceToken.AllModels(ctx, &hcloud.InferenceToken{ID: 123})\n}"
+          },
+          {
+            "label": "Python",
+            "lang": "Python",
+            "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\nfrom hcloud.inference_tokens import InferenceToken\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\nmodels = client.inference_tokens.get_model_all(inference_token=InferenceToken(id=123))"
+          },
+          {
+            "label": "CLI",
+            "lang": "Shell",
+            "source": "hcloud inference token list-models $INFERENCE_TOKEN"
+          }
+        ]
+      },
+      "servers": [
+        {
+          "url": "https://api.hetzner.com/v1"
         }
       ]
     }
