@@ -14028,6 +14028,16 @@
             }
           },
           {
+            "description": "Filter results by IP address.",
+            "example": "127.0.0.1",
+            "in": "query",
+            "name": "ip",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "description": "Sort resources by field and direction. May be used multiple times.\n\nFor more information, see \"Sorting\".\n",
             "in": "query",
             "name": "sort",
@@ -16809,6 +16819,38 @@
         "description": "Gets all Load Balancer type objects.\n",
         "operationId": "list_load_balancer_types",
         "parameters": [
+          {
+            "description": "Sort resources by field and direction. May be used multiple times.\n\nFor more information, see \"Sorting\".\n",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "items": {
+                "enum": [
+                  "id",
+                  "id:asc",
+                  "id:desc",
+                  "name",
+                  "name:asc",
+                  "name:desc",
+                  "max_connections",
+                  "max_connections:asc",
+                  "max_connections:desc",
+                  "max_services",
+                  "max_services:asc",
+                  "max_services:desc",
+                  "max_targets",
+                  "max_targets:asc",
+                  "max_targets:desc",
+                  "max_assigned_certificates",
+                  "max_assigned_certificates:asc",
+                  "max_assigned_certificates:desc"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
           {
             "description": "Filter resources by their name.\n\nThe response will only contain the resources\nmatching exactly the specified name.\n",
             "in": "query",
